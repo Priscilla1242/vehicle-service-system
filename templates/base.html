@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Service Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="/customers">👤 Customers</a>
+        <a href="/employees">🔧 Employees</a>
+        <a href="/vehicles">🚗 Vehicles</a>
+        <a href="/services">⚙️ Services</a>
+        <a href="/records">📋 Records</a>
+        <a href="/payments">💰 Payments</a>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
