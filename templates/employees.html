@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-box">
+    <h2>➕ Add New Employee</h2>
+    <form method="POST" action="/add_employee">
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Employee Name" required>
+        <label>Phone:</label>
+        <input type="text" name="phone" placeholder="Phone Number">
+        <label>Skill:</label>
+        <input type="text" name="skill" placeholder="e.g. Engine Repair, Electrician">
+        <button type="submit" class="btn">Save Employee</button>
+    </form>
+</div>
+
+<div class="table-box">
+    <h2>🔧 All Employees</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th>
+            <th>Phone</th><th>Skill</th>
+        </tr>
+        {% for e in employees %}
+        <tr>
+            <td>{{ e.EMPLOYEE_ID }}</td>
+            <td>{{ e.NAME }}</td>
+            <td>{{ e.PHONE }}</td>
+            <td>{{ e.SKILL }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

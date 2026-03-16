@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-box">
+    <h2>➕ Add New Vehicle</h2>
+    <form method="POST" action="/add_vehicle">
+        <label>Chassis Number:</label>
+        <input type="text" name="chassis" placeholder="e.g. KL01AB1234" required>
+        <label>Brand:</label>
+        <input type="text" name="brand" placeholder="e.g. Honda">
+        <label>Model:</label>
+        <input type="text" name="model" placeholder="e.g. City">
+        <label>Year:</label>
+        <input type="number" name="year" placeholder="e.g. 2020">
+        <label>Owner (Customer):</label>
+        <select name="customer_id">
+            {% for c in customers %}
+            <option value="{{ c.CUSTOMER_ID }}">{{ c.NAME }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button type="submit" class="btn">Save Vehicle</button>
+    </form>
+</div>
+
+<div class="table-box">
+    <h2>🚗 All Vehicles</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Chassis No</th><th>Brand</th>
+            <th>Model</th><th>Year</th><th>Owner</th>
+        </tr>
+        {% for v in vehicles %}
+        <tr>
+            <td>{{ v.VEHICLE_NO }}</td>
+            <td>{{ v.VEHICLE_CHASSIS_NO }}</td>
+            <td>{{ v.BRAND }}</td>
+            <td>{{ v.MODEL }}</td>
+            <td>{{ v.YEAR }}</td>
+            <td>{{ v.customer_name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-box" id="receipt">
+    <div style="text-align:center; margin-bottom:20px;">
+        <h1 style="color:#1e3a8a;">🚗 Vehicle Service Management System</h1>
+        <h3>PAYMENT RECEIPT</h3>
+        <p style="color:#6b7280;">Receipt No: #{{ payment.PAYMENT_ID }}</p>
+    </div>
+
+    <hr>
+
+    <table style="width:100%; margin:20px 0;">
+        <tr>
+            <td><strong>Customer Name:</strong></td>
+            <td>{{ payment.customer_name }}</td>
+            <td><strong>Payment Date:</strong></td>
+            <td>{{ payment.PAYMENT_DATE }}</td>
+        </tr>
+        <tr>
+            <td><strong>Vehicle:</strong></td>
+            <td>{{ payment.BRAND }} {{ payment.MODEL }}</td>
+            <td><strong>Chassis No:</strong></td>
+            <td>{{ payment.VEHICLE_CHASSIS_NO }}</td>
+        </tr>
+        <tr>
+            <td><strong>Service Done:</strong></td>
+            <td>{{ payment.SERVICE_NAME }}</td>
+            <td><strong>Mechanic:</strong></td>
+            <td>{{ payment.mechanic }}</td>
+        </tr>
+        <tr>
+            <td><strong>Service Date:</strong></td>
+            <td>{{ payment.SERVICE_DATE }}</td>
+            <td><strong>Status:</strong></td>
+            <td>Done ✅</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <table style="width:100%; margin:20px 0;">
+        <tr>
+            <th style="background:#1e3a8a; color:white; padding:10px;">Description</th>
+            <th style="background:#1e3a8a; color:white; padding:10px;">Amount</th>
+        </tr>
+        <tr>
+            <td style="padding:10px;">{{ payment.SERVICE_NAME }}</td>
+            <td style="padding:10px;">₹{{ payment.AMOUNT }}</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; font-weight:bold;">Payment Mode</td>
+            <td style="padding:10px;">{{ payment.PAYMENT_MODE }}</td>
+        </tr>
+        <tr style="background:#eff6ff;">
+            <td style="padding:10px; font-weight:bold; font-size:18px;">
+                TOTAL PAID
+            </td>
+            <td style="padding:10px; font-weight:bold; font-size:18px; color:#1e3a8a;">
+                ₹{{ payment.AMOUNT }}
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+    <p style="text-align:center; color:#6b7280; margin-top:20px;">
+        Thank you for choosing our service! 🙏
+    </p>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <button onclick="window.print()" class="btn">🖨️ Print Receipt</button>
+    <a href="/payments" class="btn">← Back to Payments</a>
+</div>
+
+{% endblock %}

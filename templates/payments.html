@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="table-box">
+    <h2>💰 All Payments</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Customer</th><th>Vehicle</th>
+            <th>Service</th><th>Amount (₹)</th>
+            <th>Payment Mode</th><th>Date</th><th>Receipt</th>
+        </tr>
+        {% for p in payments %}
+        <tr>
+            <td>{{ p.PAYMENT_ID }}</td>
+            <td>{{ p.customer_name }}</td>
+            <td>{{ p.BRAND }} {{ p.MODEL }}</td>
+            <td>{{ p.SERVICE_NAME }}</td>
+            <td>₹{{ p.AMOUNT }}</td>
+            <td>{{ p.PAYMENT_MODE }}</td>
+            <td>{{ p.PAYMENT_DATE }}</td>
+            <td>
+                <a href="/receipt/{{ p.PAYMENT_ID }}" class="btn">🖨️ Receipt</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

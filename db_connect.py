@@ -1,7 +1,7 @@
 import mysql.connector
 
 def get_connection():
-    return msql.connector.connect(
+    return mysql.connector.connect(
         host='localhost',
         user='root',
         password='informatics',

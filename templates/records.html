@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-box">
+    <h2>➕ Create New Service Record</h2>
+    <form method="POST" action="/add_record">
+        <label>Vehicle:</label>
+        <select name="vehicle_no">
+            {% for v in vehicles %}
+            <option value="{{ v.VEHICLE_NO }}">
+                {{ v.BRAND }} {{ v.MODEL }} - {{ v.VEHICLE_CHASSIS_NO }} ({{ v.customer_name }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Employee (Mechanic):</label>
+        <select name="employee_id">
+            {% for e in employees %}
+            <option value="{{ e.EMPLOYEE_ID }}">{{ e.NAME }} - {{ e.SKILL }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Service Type:</label>
+        <select name="service_id">
+            {% for s in services %}
+            <option value="{{ s.SERVICE_ID }}">{{ s.SERVICE_NAME }} - ₹{{ s.COST }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Service Date:</label>
+        <input type="date" name="service_date" required>
+
+        <label>Total Cost (₹):</label>
+        <input type="number" name="total_cost" placeholder="e.g. 500" step="0.01">
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Done">Done</option>
+        </select>
+
+        <button type="submit" class="btn">Create Service Record</button>
+    </form>
+</div>
+
+<div class="table-box">
+    <h2>📋 All Service Records</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Customer</th><th>Vehicle</th>
+            <th>Mechanic</th><th>Service</th><th>Date</th>
+            <th>Total Cost</th><th>Status</th><th>Action</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.RECORD_ID }}</td>
+            <td>{{ r.customer_name }}</td>
+            <td>{{ r.BRAND }} {{ r.MODEL }}</td>
+            <td>{{ r.mechanic }}</td>
+            <td>{{ r.SERVICE_NAME }}</td>
+            <td>{{ r.SERVICE_DATE }}</td>
+            <td>₹{{ r.TOTAL_COST }}</td>
+            <td>
+                {% if r.STATUS == 'Done' %}
+                    <span class="status-done">Done</span>
+                {% elif r.STATUS == 'Pending' %}
+                    <span class="status-pending">Pending</span>
+                {% else %}
+                    <span class="status-inprogress">In Progress</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if r.STATUS == 'Done' %}
+                    <a href="/add_payment/{{ r.RECORD_ID }}" class="btn">💰 Pay</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-box">
+    <h2>💰 Add Payment for Record #{{ record.RECORD_ID }}</h2>
+
+    <table style="margin-bottom:20px;">
+        <tr><th>Customer</th><td>{{ record.customer_name }}</td></tr>
+        <tr><th>Vehicle</th><td>{{ record.BRAND }} {{ record.MODEL }}</td></tr>
+        <tr><th>Service</th><td>{{ record.SERVICE_NAME }}</td></tr>
+        <tr><th>Total Cost</th><td>₹{{ record.TOTAL_COST }}</td></tr>
+    </table>
+
+    <form method="POST" action="/save_payment">
+        <input type="hidden" name="record_id" value="{{ record.RECORD_ID }}">
+        <input type="hidden" name="service_id" value="{{ record.SERVICE_ID }}">
+
+        <label>Amount (₹):</label>
+        <input type="number" name="amount" 
+               value="{{ record.TOTAL_COST }}" step="0.01" required>
+
+        <label>Payment Mode:</label>
+        <select name="payment_mode">
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="UPI">UPI</option>
+        </select>
+
+        <label>Payment Date:</label>
+        <input type="date" name="payment_date" required>
+
+        <button type="submit" class="btn">Confirm Payment</button>
+    </form>
+</div>
+
+{% endblock %}
